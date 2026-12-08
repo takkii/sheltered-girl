@@ -211,7 +211,29 @@ FullW(msg = false, wsl_dir = '/mnt/c/Users/username', msg_dir = '/mini_test/')
 
 ※ Mini&MiniW / Full&FullWの仕様を策定しました。
 
-### 短絡の仕様
+### 短絡は非推奨: not recommended)、代わりにペルソナを使って下さい。
+
+※ 短絡とペルソナを併用できません。衝突するメソッドがあります。
+
+#### ペルソナの機能です。
+
+```markdown
+# 例外チェッカー
+MyError; Isora; Zarigani; Atorantis
+```
+
+```markdown
+# 関数化
+tanraku
+tanraku_throw
+tanraku_exit
+tanraku_execute
+tanraku_log
+execute_process
+const_missing
+```
+
+※ 下記関数を使っている人たちはなるべくペルソナに移行してください。
 
 ```ruby
 # 独自例外を発生し、次の処理に転移します
@@ -225,15 +247,6 @@ Object.tanraku_execute
 
 # 短絡のログを記録します
 Object.tanraku_log
-```
-
-#### 同機能を関数として使用できます。
-
-```markdown
-tanraku
-tanraku_exit
-tanraku_execute
-tanraku_log
 ```
 
 #### tanraku_matchの詳細
