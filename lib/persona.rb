@@ -2,15 +2,16 @@
 # frozen_string_literal: true
 # -*- coding: utf-8 -*-
 
-Encoding.default_internal = 'UTF-8'
-Encoding.default_external = 'UTF-8'
-
 lib = File.expand_path('../lib', __FILE__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
+
+require 'bmi'
+require 'persona'
 
 class Persona < RuntimeError
   def gun
     begin
+      encoding_style
       raise Isora
     rescue StandardError => e
       puts "#{e.class} : #{e.message}".to_s
@@ -27,6 +28,7 @@ Isora = Class.new(Persona)
 class Nekonyan < RuntimeError
   def bocchi
     begin
+      encoding_style
       raise YouError
     rescue StandardError => e
       puts "#{e.class} : #{e.message}".to_s
@@ -43,6 +45,7 @@ Zarigani = Class.new(YouError)
 class Ranko < RuntimeError
   def sassin
     begin
+      encoding_style
       raise WhoError
     rescue StandardError => e
       puts "#{e.class} : #{e.message}".to_s
@@ -59,6 +62,7 @@ Atorantis = Class.new(WhoError)
 class CatError < RuntimeError
   def kill
     begin
+      encoding_style
       raise CatError
     rescue StandardError => e
       puts "#{e.class} : #{e.message}".to_s
@@ -76,6 +80,7 @@ end
 class DogError < RuntimeError
   def gohan
     begin
+      encoding_style
       raise DogError
     rescue RuntimeError => e
       puts "#{e.class} : #{e.message}".to_s
@@ -98,6 +103,7 @@ module Tanraku
     m = Mutex.new
 
     begin
+      encoding_style
       m.lock
       raise Object
     rescue StandardError => eq
@@ -113,6 +119,7 @@ module Tanraku
     m2 = Mutex.new
 
     begin
+      encoding_style
       m2.lock
       raise Object
     rescue StandardError => ef
@@ -125,6 +132,7 @@ module Tanraku
   end
 
   def tanraku_execute
+    encoding_style
     raise Object
   rescue StandardError => e
     puts "#{e.backtrace}".to_s
@@ -136,6 +144,7 @@ module Tanraku
 
   def execute_process
     begin
+      encoding_style
       raise MyError
     rescue StandardError => s
       puts "#{s.class} : #{s.message}".to_s
@@ -146,6 +155,7 @@ module Tanraku
 
   def const_missing
     begin
+      encoding_style
       raise Object
     rescue Exception => ea
       puts "#{ea.class} : #{ea.message}".to_s
@@ -156,6 +166,7 @@ module Tanraku
 
   def tanraku_log
     begin
+      encoding_style
       Dir.mkdir('log', 0o666) unless FileTest.exist?('log')
       File.open('log/logs.txt', 'a:utf-8') do |m2|
         exee = Exception.new('popular Exception, raise message.')
@@ -173,8 +184,14 @@ module Tanraku
   end
 end
 
-include Tanraku
-
-GC.auto_compact
+begin
+  MyError; Isora; Zarigani; Atorantis
+  include Tanraku
+rescue Exception => e
+  puts "#{e.backtrace}"
+  const_missing
+ensure
+  GC.auto_compact
+end
 
 __END__

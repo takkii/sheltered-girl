@@ -5,16 +5,19 @@
 lib = File.expand_path('../lib', __FILE__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
+require 'bmi'
 require 'persona'
 
 class Compiler
   def initialize(src)
+    encoding_style
     @src = src
     @count = 0
   end
 
   def run
     begin
+      encoding_style
       start_time = Time.now
       @src.each_char do |c|
         case c
@@ -38,6 +41,15 @@ class Compiler
   end
 end
 
-Compiler.new(ARGF.read).run
+begin
+  encoding_style
+  MyError; Isora; Zarigani; Atorantis
+  Compiler.new(ARGF.read).run
+rescue Exception => e
+  puts "#{e.backtrace}"
+  const_missing
+ensure
+  GC.auto_compact
+end
 
 __END__
