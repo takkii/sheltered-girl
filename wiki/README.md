@@ -211,7 +211,7 @@ FullW(msg = false, wsl_dir = '/mnt/c/Users/username', msg_dir = '/mini_test/')
 
 ※ Mini&MiniW / Full&FullWの仕様を策定しました。
 
-### 短絡は非推奨: not recommended)、代わりにペルソナを使って下さい。
+### 短絡は非推奨 (not recommended)、代わりにペルソナを使って下さい。
 
 ※ 短絡とペルソナを併用できません。衝突するメソッドがあります。
 
