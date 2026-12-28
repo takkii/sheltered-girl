@@ -179,6 +179,8 @@ y = /\A[-][y]\z/
 z = /\A[-][z]\z/
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   if one.nil?
     require 'druby_reci'
     EngineLeft.druby_server

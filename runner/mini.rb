@@ -50,6 +50,7 @@ end
 
 # Run
 begin
+  MyError; Isora; Zarigani; Atorantis
   MiniTestFile.new.remove
 rescue
   puts 'Tanraku_VERSION: '.to_s + Tanraku::VERSION

@@ -48,6 +48,8 @@ d = /\A[-][d]\z/
 h = /\A[-][h]\z/
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   if one.nil?
     Shima_Enaga.version
   elsif one.match?(a)

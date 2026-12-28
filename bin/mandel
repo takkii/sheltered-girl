@@ -32,6 +32,8 @@ include Balance
 one = ARGV[0]
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   if one.nil?
     service_message
   else

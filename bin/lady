@@ -327,6 +327,8 @@ c = /\Ahelp|\A-h\z/
 one = ARGV[0]
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   if one.nil?
     soft
   elsif one.match?(v)

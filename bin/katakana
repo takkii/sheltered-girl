@@ -25,6 +25,7 @@ end
 include Katakana
 
 begin
+  MyError; Isora; Zarigani; Atorantis
   to_katakana
 rescue Exception => e
   # puts e.backtrace

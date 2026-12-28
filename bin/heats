@@ -2,8 +2,11 @@
 # frozen_string_literal: true
 # vim: filetype=ruby
 
+require 'persona'
+
 # method call
 begin
+  MyError; Isora; Zarigani; Atorantis
   require 'frame'
 rescue StandardError => e
   puts e.backtrace

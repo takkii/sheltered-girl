@@ -1,3 +1,16 @@
 # frozen_string_literal: true
 
 # source 'https://rubygems.org'
+gem 'bundler'
+gem 'dotenv'
+gem 'feedjira'
+gem 'httparty'
+gem 'minitest'
+gem 'nokogiri'
+gem 'pry'
+gem 'pycall'
+gem 'rake'
+gem 'rice'
+gem 'rinku'
+gem 'simplecov'
+gem 'sanitize'

@@ -2,8 +2,9 @@
 
 # dependent file or library.
 # --------------------------------------
-require 'version'
 require 'bmi'
+require 'persona'
+require 'version'
 # --------------------------------------
 
 # File encoding setting is UTF-8.

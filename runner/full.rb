@@ -52,6 +52,7 @@ end
 
 # Coverage, Start 'SimpleCov.start' add.
 begin
+  MyError; Isora; Zarigani; Atorantis
   MiniTestFile.new.remove
 rescue
   puts 'Tanraku_VERSION: '.to_s + Tanraku::VERSION

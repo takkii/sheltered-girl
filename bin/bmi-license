@@ -92,6 +92,8 @@ Copyright (c) 2024 - #{(DateTime.now.year).to_s} Takayuki Kamiyama
 end
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   one = ARGV[0]
 
   l = /\Alicense|\A-l\z/

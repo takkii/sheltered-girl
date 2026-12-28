@@ -9,6 +9,8 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require "#{File.dirname(__FILE__)}/../req/bmi"
 
 begin
+  MyError; Isora; Zarigani; Atorantis
+
   one = ARGV[0]
 
   if one.nil?

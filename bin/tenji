@@ -3,8 +3,9 @@
 
 # vim: filetype=ruby
 
-require 'timeout'
 require 'bmi'
+require 'persona'
+require 'timeout'
 
 lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
@@ -33,11 +34,13 @@ end
 include Tenji
 
 begin
+  MyError; Isora; Zarigani; Atorantis
   to_tenji
 rescue Exception => e
-  #puts e.backtrace
+  puts "#{e.backtrace}"
+  tanraku_execute
 ensure
-  GC.compact
+  GC.auto_compact
 end
 
 __END__
