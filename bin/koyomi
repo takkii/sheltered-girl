@@ -6,6 +6,7 @@ require "#{File.dirname(__FILE__)}/../req/koyomi"
 
 begin
   encoding_style
+  MyError; Isora; Zarigani; Atorantis
 
   v = /\A-v\z/
   r = /\A-r\z/
@@ -44,7 +45,8 @@ begin
   elsif one.match?(p)
     puts HimekuriClass.zella_py
   else
-    puts '実行中のコマンドは存在しません !'
+    puts 'Exit, Command not Found.'
+    exit!
   end
 rescue StandardError => e
   puts e.backtrace

@@ -1,10 +1,10 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
-
 # vim: filetype=ruby
 
-require 'timeout'
 require 'bmi'
+require 'persona'
+require 'timeout'
 
 lib = File.expand_path('lib', __dir__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
@@ -35,7 +35,8 @@ include Tenji
 begin
   to_tenji
 rescue Exception => e
-  #puts e.backtrace
+  puts "#{e.backtrace}"
+  tanraku_execute
 ensure
   GC.compact
 end

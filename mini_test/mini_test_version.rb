@@ -11,7 +11,7 @@ require 'version'
 class VersionTest < Minitest::Test
   def test_version
     @v1 = EngineLeft.version
-    version = '5.0.0'
+    version = '6.0.0'
     t = Date.today
     build_day = t.strftime('%Y.%m.%d')
     @v2 = "#{version}-#{build_day}".freeze

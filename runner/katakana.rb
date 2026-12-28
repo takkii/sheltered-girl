@@ -77,6 +77,7 @@ class KatakanaRunner
 end
 
 begin
+  MyError; Isora; Zarigani; Atorantis
   puts ''
   puts 'Katakana Runner Stop is Ctrl and C, Please Input.'
   puts ''

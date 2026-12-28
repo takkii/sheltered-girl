@@ -77,6 +77,7 @@ class RomajiRunner
 end
 
 begin
+  MyError; Isora; Zarigani; Atorantis
   puts ''
   puts 'Romaji Runner Stop is Ctrl and C, Please Input.'
   puts ''
