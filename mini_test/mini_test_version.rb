@@ -5,7 +5,7 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 require 'date'
 require 'minitest/autorun'
-require 'version'
+require "#{File.dirname(__FILE__)}/../lib/version"
 
 # Mini_test file load.
 class VersionTest < Minitest::Test
