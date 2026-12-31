@@ -12,7 +12,7 @@ Gem::Specification.new do |s|
   s.name = "sheltered-girl"
   s.version = EngineLeft.version
   s.authors = ["Takayuki Kamiyama"]
-  s.email = "karuma.reason@gmail.com"
+  s.email = ["postmaster@pieceofshop.sakura.ne.jp"]
   s.extra_rdoc_files = [
     "LICENSE.txt",
   ]
@@ -24,8 +24,8 @@ Gem::Specification.new do |s|
   s.require_paths = ["lib"]
   s.required_ruby_version = ['>= 3.0']
   s.required_rubygems_version = '~> 3.6.9' if s.respond_to? gem_version
-  s.summary = "Freelance memorial source code."
-  s.description = "This project is sheltered-girl full complete packages."
+  s.summary = "Special Thanks, memorial days freelance 7 years."
+  s.description = "Sheltered-girl is open source software commiting actived SOHO and freelance life."
   s.metadata["github_repo"] = "https://github.com/takkii/sheltered-girl"
 
   # If build error case, unless Gem.win_platform?
