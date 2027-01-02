@@ -9,7 +9,7 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 class EngineLeft
   def self.version
     # '5.x.x.x'.to_s < '6.x.x.x'.to_s
-    '5.1.0.3'.to_s.freeze
+    '5.1.1'.to_s.freeze
   end
 end
 
