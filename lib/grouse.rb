@@ -136,9 +136,27 @@ module Grouse
     end
   end
 
+  def localhost_certification(gs_list_socket)
+    begin
+      gs_list_socket = list_socket
+
+      if "#{gs_list_socket}" =~ /^127\.0\.0\.1$/o
+        puts 'Passed, localhost specification.'
+      else
+        puts "Please Internet disconnect."
+        exit!
+      end
+    rescue StandardError => s
+      puts s.backtrace
+      tanraku_execute
+    ensure
+      GC.auto_compact
+    end
+  end
+
   # grouse version
   def core_version
-    '1.1.7.1'.to_s
+    '1.1.8'.to_s
   end
 end
 
