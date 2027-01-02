@@ -136,14 +136,19 @@ module Grouse
     end
   end
 
-  def localhost_certification(gs_list_socket)
+  def loopback_certification(localhost_socket)
     begin
-      gs_list_socket = list_socket
+      loopback = Socket.ip_address_list.find { |addr| addr.ipv4_loopback? }
+      localhost_socket = loopback.ip_address
 
-      if "#{gs_list_socket}" =~ /^127\.0\.0\.1$/o
-        puts 'Passed, localhost specification.'
+      if "#{localhost_socket}" =~ /^127\.0\.0\.1$/o
+        puts 'Passed, loopback specification.'
       else
-        puts "Please Internet disconnect."
+        puts <<-EOF
+IPv4：127.0.0.1/127.0.0.0/8/127.0.0.1〜127.255.255.254
+IPv6：::1
+hostname：localhost
+EOF
         exit!
       end
     rescue StandardError => s
