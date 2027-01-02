@@ -28,6 +28,11 @@ module Grouse
     end.ip_address
   end
 
+  def localhost_socket
+    loopback = Socket.ip_address_list.find { |addr| addr.ipv4_loopback? }
+    loopback.ip_address
+  end
+
   def koyomi
     dt = Time.new.getlocal('+09:00')
     week = %w(日 月 火 水 木 金 土)[dt.wday]
@@ -136,12 +141,11 @@ module Grouse
     end
   end
 
-  def loopback_certification(localhost_socket)
+  def loopback_certification(gs_localhost_socket)
     begin
-      loopback = Socket.ip_address_list.find { |addr| addr.ipv4_loopback? }
-      localhost_socket = loopback.ip_address
+      gs_localhost_socket = localhost_socket
 
-      if "#{localhost_socket}" =~ /^127\.0\.0\.1$/o
+      if "#{gs_localhost_socket}" =~ /^127\.0\.0\.1$/o
         puts 'Passed, loopback specification.'
       else
         puts <<-EOF
